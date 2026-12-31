@@ -1,6 +1,6 @@
 # Building the CMOS5L layout
 
-Loom uses the [Tiny Tapeout IHP Verilog template](https://github.com/TinyTapeout/ttihp-verilog-template/tree/3b87b05b738e62103995470f655c4d218d6407fb)
+PinRelay uses the [Tiny Tapeout IHP Verilog template](https://github.com/TinyTapeout/ttihp-verilog-template/tree/3b87b05b738e62103995470f655c4d218d6407fb)
 and its Apache-2.0 license. The [UART build record](physical-build.md) describes the
 earlier fixed transmitter. The current [size table](https://github.com/TinyTapeout/tt-support-tools/blob/c32fff6af67e5c959a4ffdd608e95bfa8bf3b199/tech/ihp-sg13cmos5l/tile_sizes.yaml)
 and [floorplan](https://github.com/TinyTapeout/tt-support-tools/blob/c32fff6af67e5c959a4ffdd608e95bfa8bf3b199/tech/ihp-sg13cmos5l/def/tt_block_8x4_pgvdd.def)
@@ -11,7 +11,7 @@ utilization. Multiplying the 1×1 area by 32 misses the space between tiles.
 | Input | Setting |
 | --- | --- |
 | Shuttle action and PDK | `ttihp27a`, `ihp-sg13cmos5l` |
-| Design and files | `tt_um_loom` in `src/project.v`, listed in `info.yaml` and `test/Makefile` |
+| Design and files | `tt_um_plssubscribe_pinrelay` in `src/project.v`, listed in `info.yaml` and `test/Makefile` |
 | Clock target | 40 MHz on `clk`, 25 ns in `src/config.json` |
 | Constraints | Template fallback SDC. No extra clocks or false paths |
 | Routing | Through Metal4. The shuttle reserves TopMetal1 |
@@ -57,9 +57,9 @@ installation. In the project root run
 
 ```sh
 export PDK=ihp-sg13cmos5l
-layout="$PWD/tt_submission/tt_um_loom.gds"
+layout="$PWD/tt_submission/tt_um_plssubscribe_pinrelay.gds"
 (cd tt/precheck && python precheck.py --gds "$layout" --tech "$PDK")
-cp tt_submission/tt_um_loom.v test/gate_level_netlist.v
+cp tt_submission/tt_um_plssubscribe_pinrelay.v test/gate_level_netlist.v
 (cd test && make clean && GATES=yes make && python -m cocotb_tools.check_results results.xml)
 ```
 
@@ -77,10 +77,24 @@ the demo board, pad and top-level mux delays.
 The [competition rules](https://blog.janestreet.com/protocol-emulator-asic-competition/)
 require the public repository and a clean Tiny Tapeout GDS and precheck run.
 Keep the build link accessible to judges. If a hosted hardening job times out,
-use the [official custom GDS workflow](https://github.com/TinyTapeout/tt-gds-action/tree/ttihp27a)
-with the locally built artifact and repeat precheck.
+use the [official custom GDS workflow](https://github.com/TinyTapeout/ttihp-analog-template/blob/main/.github/workflows/gds.yaml)
+with the locally built GDS, matching LEF and netlist. Keep the
+`custom_gds@ttihp27a` action current and repeat precheck.
 
-## Local build on 2026-12-31
+## Physical build identity
+
+The submission top is `tt_um_plssubscribe_pinrelay`. The branch name
+`milestone/loom` predates the choice of a distinct design name. The RTL
+and its pin assignments are unchanged apart from module identifiers and
+a source comment since the [initial build](https://github.com/plssubscribe/protocol-emulator/commit/30a28081444cb763accc776911dc674f2268a8bf).
+Check the [branch runs](https://github.com/plssubscribe/protocol-emulator/actions?query=branch%3Amilestone%2Floom)
+for the named top. Its RTL SHA-256 is
+`8f9e689cb4fa1e5efe65d79477f2c1245159a69b23e906aab312b46db18c66aa`.
+
+## Local development build on 2026-12-31
+
+These numbers are for the initial build with the provisional name.
+They explain the engineering decisions and are separate from sign-off on PinRelay.
 
 The input RTL had SHA-256
 `226fa203eff7fd08d7728254f6632b4871fab0893bd80ff3385f99703f41bd8c`.
@@ -91,14 +105,21 @@ CMOS5L PDK at `e73adb4045731ddec21634146d536380057f6a26`.
 
 | Stage | Observation |
 | --- | --- |
-| Interface | Tiny Tapeout generated the user configuration and checked all ports |
+| Interface | Tiny Tapeout generated the user configuration and checked all ports. The documentation check also passed |
 | Lint | Verilator 5.054 completed with no reported errors or warnings |
 | Synthesis | 16,738 mapped cells including 3,175 flip-flops |
 | Area | 323,184.86 µm² of mapped cells, including 155,539.44 µm² of sequential logic |
 | Floorplan | 186 rows of 3,580 sites, 1,208,172.67 µm² core area, 26.75% initial utilization |
 | Power distribution | OpenROAD reported all VPWR and VGND shapes connected at PDN generation |
+| Clock tree | OpenROAD created 471 clock buffers and 398 leaf buffers within that tree |
+| Hold repair | 3,351 hold buffers inserted, raising movable area to 398,890.40 µm² and utilization to 33.0% |
+| Global routing | 17.15% resource usage and zero congestion in the final global routing report |
 
 The initial timing analysis showed 2,820 hold violations with an ideal clock
 in the fast corner. This is a useful diagnostic before clock-tree insertion.
-Only the final extracted timing reports can establish whether repair worked.
-The template applied 5 ns input and output delays and 0.25 ns clock uncertainty.
+After global routing, estimated slack at the typical corner improved to
++0.277 ns for hold and +16.843 ns for setup. Checking the fast corner
+after detailed routing is particularly important because the memory
+feedback paths are short.
+The template applied 5 ns input and output delays, 0.25 ns clock uncertainty
+and 5% timing derating.

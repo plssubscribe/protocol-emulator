@@ -86,7 +86,7 @@ end:    halt
 
     def test_examples(self):
         samples = {path.stem: asm.assemble(path.read_text())
-                   for path in (ROOT / "examples").glob("*.loom")}
+                   for path in (ROOT / "examples").glob("*.prasm")}
         self.assertEqual(samples["uart_tx"], asm.uart_tx())
         self.assertEqual(samples["cs_watch"], [0x3009, 0x3001, 0x81A0, 0x3009, 0x81A1, 0])
 
@@ -97,7 +97,7 @@ end:    halt
         self.assertEqual(asm.assemble(text), asm.spi(3))
         with tempfile.TemporaryDirectory() as d:
             output = Path(d) / "probe.bin"
-            subprocess.run(cmd + ["examples/cs_watch.loom", "--format", "bin", "-o", str(output)],
+            subprocess.run(cmd + ["examples/cs_watch.prasm", "--format", "bin", "-o", str(output)],
                            cwd=ROOT, check=True)
             self.assertEqual(output.read_bytes(), bytes.fromhex("3009 3001 81a0 3009 81a1 0000"))
 

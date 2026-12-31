@@ -1,4 +1,4 @@
-# Adapted by Loom contributors to support make -C test as well as cd test && make
+# Adapted by PinRelay contributors to support make -C test as well as cd test && make
 # Makefile
 # See https://docs.cocotb.org/en/stable/quickstart.html for more info
 

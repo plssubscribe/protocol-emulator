@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Loom assembler. Run python -m tools.asm --help from the repository root."""
+"""PinRelay assembler. Run python -m tools.asm --help from the repository root."""
 from __future__ import annotations
 
 import argparse

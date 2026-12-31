@@ -21,7 +21,7 @@ def dump_vcd(path, samples):
     ids = "abcdefg"
     with path.open("w", encoding="ascii") as f:
         print("$timescale 1 ns $end", file=f)
-        print("$scope module loom $end", file=f)
+        print("$scope module pinrelay $end", file=f)
         for tag, name in zip(ids, SIGNALS):
             print(f"$var wire 1 {tag} {name} $end", file=f)
         print("$upscope $end\n$enddefinitions $end", file=f)
@@ -82,7 +82,7 @@ def trace(data):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--vcd", type=Path, help="waveform to write, e.g. build/bridge.vcd")
-    parser.add_argument("--hex", default="4c4f4f4d", help="hex bytes to echo, default LOOM")
+    parser.add_argument("--hex", default="4c494e4b", help="hex bytes to echo, default LINK")
     args = parser.parse_args()
     data = bytes.fromhex(args.hex)
     if not 1 <= len(data) <= 64:

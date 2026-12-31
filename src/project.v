@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-// Loom. Every protocol runs as a program loaded through the same five-byte port.
+// PinRelay. Every protocol runs as a program loaded through the same five-byte port.
 `default_nettype none
-module tt_um_loom (
+module tt_um_plssubscribe_pinrelay (
     input wire [7:0] ui_in, output wire [7:0] uo_out,
     input wire [7:0] uio_in, output wire [7:0] uio_out, output wire [7:0] uio_oe,
     input wire ena, input wire clk, input wire rst_n
@@ -75,7 +75,7 @@ module tt_um_loom (
         wire addressed = commit && dest == i;
         wire stop = abort_all || (commit && op == 6 && frame[i]);
         wire start = commit && op == 5 && frame[i];
-        loom_lane engine (
+        pinrelay_lane engine (
             .clk(clk), .reset_all(reset_all), .now(now),
             .wipe(addressed && op == 1), .load(addressed && op == 2),
             .enqueue(addressed && op == 3), .dequeue(addressed && op == 4 && snap_valid),
@@ -115,7 +115,7 @@ module tt_um_loom (
     wire _unused = &{ena,1'b0};
 endmodule
 
-module loom_lane (
+module pinrelay_lane (
     input wire clk, reset_all, input wire [15:0] now,
     input wire wipe, load, enqueue, dequeue, watch, input wire [15:0] data,
     input wire start, stop, output wire error,

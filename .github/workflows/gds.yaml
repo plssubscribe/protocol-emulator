@@ -1,4 +1,4 @@
-# Adapted from Tiny Tapeout IHP by Loom contributors. Omit optional GitHub Pages deployment.
+# Adapted from Tiny Tapeout IHP by PinRelay contributors. Omit optional GitHub Pages deployment.
 name: gds
 
 on:

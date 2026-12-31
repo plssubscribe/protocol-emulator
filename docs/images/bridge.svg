@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="580" viewBox="0 0 1160 580">
+<title>PinRelay sends 0x4C through the UART and SPI loopback in 3,445 clocks</title>
+<rect x="0" y="0" width="1160" height="580" fill="#0b1726"/>
+<text x="38" y="42" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="26" fill="#f0f7ff" text-anchor="start">One byte through four programs</text>
+<text x="1118" y="41" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="15" fill="#abc2d7" text-anchor="end">RTL SIMULATION    /    40 MHz    /    0x4C</text>
+<path d="M38 64 L1118 64" fill="none" stroke="#2c4256" stroke-width="1"/>
+<rect x="625.6798239386625" y="105" width="18.209285815703538" height="131" fill="#624629"/>
+<path d="M183.56907567797813 104 L644.8263524066449 104" fill="none" stroke="#abc2d7" stroke-width="1"/>
+<path d="M183.56907567797813 98 L183.56907567797813 112" fill="none" stroke="#abc2d7" stroke-width="2"/>
+<path d="M644.8263524066449 98 L644.8263524066449 112" fill="none" stroke="#abc2d7" stroke-width="2"/>
+<text x="414.19771404231153" y="94" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="17" fill="#f0f7ff" text-anchor="middle">3,445 clocks   /   86.125 µs</text>
+<path d="M175.0 122 L175.0 230" fill="none" stroke="#263e54" stroke-width="1"/>
+<text x="175.0" y="253" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" fill="#abc2d7" text-anchor="middle">0 µs</text>
+<path d="M308.8918074684084 122 L308.8918074684084 230" fill="none" stroke="#263e54" stroke-width="1"/>
+<text x="308.8918074684084" y="253" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" fill="#abc2d7" text-anchor="middle">25 µs</text>
+<path d="M442.7836149368167 122 L442.7836149368167 230" fill="none" stroke="#263e54" stroke-width="1"/>
+<text x="442.7836149368167" y="253" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" fill="#abc2d7" text-anchor="middle">50 µs</text>
+<path d="M576.675422405225 122 L576.675422405225 230" fill="none" stroke="#263e54" stroke-width="1"/>
+<text x="576.675422405225" y="253" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" fill="#abc2d7" text-anchor="middle">75 µs</text>
+<path d="M710.5672298736334 122 L710.5672298736334 230" fill="none" stroke="#263e54" stroke-width="1"/>
+<text x="710.5672298736334" y="253" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" fill="#abc2d7" text-anchor="middle">100 µs</text>
+<path d="M844.4590373420417 122 L844.4590373420417 230" fill="none" stroke="#263e54" stroke-width="1"/>
+<text x="844.4590373420417" y="253" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" fill="#abc2d7" text-anchor="middle">125 µs</text>
+<path d="M978.3508448104501 122 L978.3508448104501 230" fill="none" stroke="#263e54" stroke-width="1"/>
+<text x="978.3508448104501" y="253" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" fill="#abc2d7" text-anchor="middle">150 µs</text>
+<text x="38" y="153" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="16" fill="#55e6bd" text-anchor="start">UART RX</text>
+<path d="M175.00 137.0 H183.57 V159.0 H322.95 V137.0 H415.87 V159.0 H508.79 V137.0 H555.25 V159.0 H601.71 V137.0 H1118" fill="none" stroke="#55e6bd" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="38" y="207" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="16" fill="#78baff" text-anchor="start">UART TX</text>
+<path d="M175.00 191.0 H644.83 V213.0 H784.21 V191.0 H877.13 V213.0 H970.05 V191.0 H1016.51 V213.0 H1062.97 V191.0 H1118" fill="none" stroke="#78baff" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M38 279 L1118 279" fill="none" stroke="#2c4256" stroke-width="1"/>
+<text x="38" y="319" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" fill="#f0f7ff" text-anchor="start">Inside the SPI exchange</text>
+<text x="1118" y="318" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="15" fill="#ffbe69" text-anchor="end">CS LOW    /    136 clocks    /    3.400 µs</text>
+<path d="M274.2631578947368 354 L274.2631578947368 517" fill="none" stroke="#356070" stroke-width="1"/>
+<text x="274.2631578947368" y="538" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#f0f7ff" text-anchor="middle">0</text>
+<path d="M373.52631578947364 354 L373.52631578947364 517" fill="none" stroke="#356070" stroke-width="1"/>
+<text x="373.52631578947364" y="538" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#f0f7ff" text-anchor="middle">1</text>
+<path d="M472.7894736842105 354 L472.7894736842105 517" fill="none" stroke="#356070" stroke-width="1"/>
+<text x="472.7894736842105" y="538" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#f0f7ff" text-anchor="middle">0</text>
+<path d="M572.0526315789473 354 L572.0526315789473 517" fill="none" stroke="#356070" stroke-width="1"/>
+<text x="572.0526315789473" y="538" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#f0f7ff" text-anchor="middle">0</text>
+<path d="M671.3157894736842 354 L671.3157894736842 517" fill="none" stroke="#356070" stroke-width="1"/>
+<text x="671.3157894736842" y="538" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#f0f7ff" text-anchor="middle">1</text>
+<path d="M770.578947368421 354 L770.578947368421 517" fill="none" stroke="#356070" stroke-width="1"/>
+<text x="770.578947368421" y="538" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#f0f7ff" text-anchor="middle">1</text>
+<path d="M869.8421052631579 354 L869.8421052631579 517" fill="none" stroke="#356070" stroke-width="1"/>
+<text x="869.8421052631579" y="538" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#f0f7ff" text-anchor="middle">0</text>
+<path d="M969.1052631578947 354 L969.1052631578947 517" fill="none" stroke="#356070" stroke-width="1"/>
+<text x="969.1052631578947" y="538" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#f0f7ff" text-anchor="middle">0</text>
+<text x="38" y="373" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="16" fill="#ffbe69" text-anchor="start">CSn</text>
+<path d="M175.00 357.0 H224.63 V379.0 H1068.37 V357.0 H1118" fill="none" stroke="#ffbe69" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="38" y="430" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="16" fill="#ffbe69" text-anchor="start">SCLK</text>
+<path d="M175.00 436.0 H274.26 V414.0 H323.89 V436.0 H373.53 V414.0 H423.16 V436.0 H472.79 V414.0 H522.42 V436.0 H572.05 V414.0 H621.68 V436.0 H671.32 V414.0 H720.95 V436.0 H770.58 V414.0 H820.21 V436.0 H869.84 V414.0 H919.47 V436.0 H969.11 V414.0 H1018.74 V436.0 H1118" fill="none" stroke="#ffbe69" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="38" y="487" font-family="DejaVu Sans, sans-serif" font-weight="600" font-size="16" fill="#55e6bd" text-anchor="start">MOSI = MISO</text>
+<path d="M175.00 493.0 H336.30 V471.0 H435.57 V493.0 H634.09 V471.0 H832.62 V493.0 H1118" fill="none" stroke="#55e6bd" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="38" y="538" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="16" fill="#abc2d7" text-anchor="start">Sampled bits</text>
+</svg>

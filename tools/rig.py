@@ -1,9 +1,9 @@
 """Single-clock Python driver for the Verilator DUT, including the real SPI loader."""
 import ctypes as c
 from pathlib import Path
-from tools.host import Loom
+from tools.host import PinRelay
 
-_lib = c.CDLL(str(Path(__file__).resolve().parents[1] / "build/libloom.so"))
+_lib = c.CDLL(str(Path(__file__).resolve().parents[1] / "build/libpinrelay.so"))
 _lib.create.restype = c.c_void_p
 _lib.tick.argtypes = [c.c_void_p, c.c_uint, c.c_uint, c.c_uint]
 _lib.tick.restype = c.c_uint
@@ -11,7 +11,7 @@ _lib.destroy.argtypes = [c.c_void_p]
 _lib.destroy.restype = None
 
 
-class Rig(Loom):
+class Rig(PinRelay):
     def __init__(self):
         # A plain callable avoids keeping this design alive through a reference cycle.
         self.dut = _lib.create()

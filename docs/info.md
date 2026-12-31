@@ -1,6 +1,6 @@
 ## How it works
 
-Loom runs four short programs at the same time. Each engine has 32 words
+PinRelay runs four short programs at the same time. Each engine has 32 words
 of writable code, two shift registers, a loop counter and a timer. A word
 can drive a group of pins, wait for a level, shift a bit, take a branch or
 exchange a byte. A mailbox connects each engine to the next, including

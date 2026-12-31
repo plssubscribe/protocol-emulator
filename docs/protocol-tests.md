@@ -20,7 +20,7 @@ The test presents a new input level before the rising edge numbered zero and obs
 From the repository root, with Verilator, a C++ compiler, Make and Python available, run the focused suite.
 
 ```sh
-make build/libloom.so
+make build/libpinrelay.so
 python3 -m unittest discover -s test -p test_protocols.py -v
 ```
 

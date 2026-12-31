@@ -1,5 +1,5 @@
 {
-  "//": "Loom contributors changed CLOCK_PERIOD to 25 ns in the Tiny Tapeout IHP template.",
+  "//": "PinRelay contributors changed CLOCK_PERIOD to 25 ns in the Tiny Tapeout IHP template.",
 
   "//": "This is the default configuration for Tiny Tapeout projects. It should fit most designs.",
   "//": "If you change it, please make sure you understand what you are doing. We are not responsible",

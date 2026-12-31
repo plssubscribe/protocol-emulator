@@ -1,4 +1,4 @@
-# Extended Tiny Tapeout template for Loom development
+# Extended Tiny Tapeout template for PinRelay development
 .DS_Store
 .idea
 *.vcd

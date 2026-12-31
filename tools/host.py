@@ -1,5 +1,5 @@
-"""Loom control port. No third-party dependencies. Pass a 5-byte full-duplex transfer."""
-class Loom:
+"""PinRelay control port. No third-party dependencies. Pass a 5-byte full-duplex transfer."""
+class PinRelay:
     def __init__(self, transfer):
         self.transfer = transfer
 
@@ -63,5 +63,5 @@ class Loom:
     def timestamp(self):
         reply = self.cmd(8)
         if reply >> 16 != 0x4c31:
-            raise OSError("Loom v1 ID mismatch")
+            raise OSError("PinRelay v1 ID mismatch")
         return reply & 65535

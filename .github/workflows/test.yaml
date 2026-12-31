@@ -47,3 +47,13 @@ jobs:
             test/tb.fst
             test/results.xml
             test/output/*
+
+  proofs:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyosys==0.72
+      - run: python formal/prove.py --mutations

@@ -1,4 +1,4 @@
-# Programming Loom
+# Programming PinRelay
 
 ## Echo four bytes through all four lanes
 
@@ -20,13 +20,13 @@ python3 -m examples.trace --vcd build/bridge.vcd
 python3 -m examples.trace --hex 00ff318255aa
 ```
 
-Open the VCD in GTKWave or Surfer. Zoom to 84–88 µs to see the first SPI transfer. The default echo spells `LOOM`. The table uses simulation ticks since the beginning of the captured window. The final column holds the hardware's free-running 16-bit counter, which also counted host loading time. Subtract successive values modulo 65,536.
+Open the VCD in GTKWave or Surfer. Zoom to 84–88 µs to see the first SPI transfer. The default echo spells `LINK`. The table uses simulation ticks since the beginning of the captured window. The final column holds the hardware's free-running 16-bit counter, which also counted host loading time. Subtract successive values modulo 65,536.
 
 With the default 347-tick UART bit and eight-tick SPI half period, the first CSn assertion occurs 3,302 ticks after the RX start bit. The exchange occupies 17 half periods. Seven ticks later the first TX start bit appears, giving **3,445 clocks or 86.125 µs** at the 40 MHz design target. This is measured in RTL with synchronous stimulus. There is no modeled pad delay, oscillator error or analog line behavior.
 
 The six-byte run also checks a design choice. The trace FIFO holds four bytes. `tap()` forwards the fifth and sixth even with no room to log them. A full ring mailbox still applies backpressure. Rate-match sustained traffic to the slower link, since a stalled UART receiver can miss incoming edges.
 
-For the board, attach a compatible 3.3 V logic UART source to UIO6, a receiver to UIO4 and a shared ground. Leave the external SPI target disconnected when jumpering UIO1 to UIO2. With a target instead, remove the jumper and connect SCLK, MOSI, MISO, CSn and ground. Given a configured `tools.host.Loom` instance named `chip` and an idle board, start with the following.
+For the board, attach a compatible 3.3 V logic UART source to UIO6, a receiver to UIO4 and a shared ground. Leave the external SPI target disconnected when jumpering UIO1 to UIO2. With a target instead, remove the jumper and connect SCLK, MOSI, MISO, CSn and ground. Given a configured `tools.host.PinRelay` instance named `chip` and an idle board, start with the following.
 
 ```python
 from tools import asm
@@ -41,11 +41,11 @@ chip.start(0b1111)
 ## Write or change a program
 
 ```sh
-python3 -m tools.asm examples/uart_tx.loom
+python3 -m tools.asm examples/uart_tx.prasm
 python3 -m tools.asm spi mode=3 half=8 --format asm
 python3 -m tools.asm i2c_read hz=100000 --format bin -o read.bin
-python3 -m tools.asm uart_rx relay=1 match=0x5a --format asm > match.loom
-python3 -m tools.asm match.loom
+python3 -m tools.asm uart_rx relay=1 match=0x5a --format asm > match.prasm
+python3 -m tools.asm match.prasm
 python3 -m unittest discover -s test -p 'test_asm.py'
 ```
 
@@ -79,7 +79,7 @@ WAIT sources and branch conditions share `p0` through `p3`, `trigger`, `txready`
 All rates below assume a 40 MHz clock unless stated otherwise. Test a new configuration against its intended peer. The examples describe digital timing, and are not electrical compliance claims.
 
 - **UART.** `uart_tx(baud=115200)` and `uart_rx(baud=115200)` each use local P0. The period is the nearest integer clock count, 347 ticks at 115200 baud. TX holds idle high on starvation. RX first observes idle high, validates the start halfway through and samples the stop after eight LSB-first bits. It silently discards false starts and bad stops. Optional `relay=True` selects the ring. `uart_m1()` replays 0x55 with 434 ticks per bit and one extra idle tick, matching the original cycle counts. Its 115200 baud interpretation requires the original 50 MHz clock. No 50 MHz closure is implied.
-- **Trigger.** Use `uart_rx(relay=True, match=0x5A)` on lane 3 and `pulse(delay=16, width=8)` on lane 0. Only matching bytes generate a P0 pulse and a timestamped byte in lane 0's RX queue. Delay starts at RECV. The receipt is recorded two ticks after the falling edge if the FIFO has room. A full FIFO stalls the next arm. [A shorter pulse program](../examples/trigger.loom) folds the eight high clocks into DRIVE.
+- **Trigger.** Use `uart_rx(relay=True, match=0x5A)` on lane 3 and `pulse(delay=16, width=8)` on lane 0. Only matching bytes generate a P0 pulse and a timestamped byte in lane 0's RX queue. Delay starts at RECV. The receipt is recorded two ticks after the falling edge if the FIFO has room. A full FIFO stalls the next arm. [A shorter pulse program](../examples/trigger.prasm) folds the eight high clocks into DRIVE.
 - **SPI.** `spi(mode=0, half=8)` supports modes 0–3, MSB first. P0–P3 are SCLK, MOSI, MISO and CSn. Each queued TX byte generates one CSn window and one returned byte. The SCLK rate is 40 MHz divided by twice `half`, with 5–256 ticks allowed. Mode 0 at the default setting gives 2.5 MHz. Input sampling accounts for two synchronizer registers. `spi_target()` is a mode-0 peer with the same pin order. Preload TX, provide idle-high CSn, at least eight clocks for each half cycle and for CSn setup, and exactly eight SCLK cycles per selection. Keep CSn high between selections for at least eight ticks. An interrupted frame needs a timeout or host stop and rearm. The target does not handle arbitrary chip-select aborts.
 - **I²C.** Use `i2c_write(hz=400000)` or `i2c_read(hz=400000)`, also available at 100000 Hz. Local P0 is SCL, P1 is SDA. Both require external pull-ups. Start with an idle bus, one controller and empty queues. Preload the complete transaction, then start the lane. Each address and write byte gets one status in RX, 0 for ACK or 1 for NACK. Write takes `address << 1` followed by up to three payload bytes. Read takes `(address << 1) | 1`, then returns one data byte after a successful address status. The controller NACKs that byte and emits STOP. On target NACK either program stops early. Reload before retrying to clear any unsent bytes. No multi-controller arbitration, combined transactions or repeated START are implemented.
 - **LED timing.** `ws2812(green=0x12, red=0x34, blue=0x56)` repeats one 24-bit pixel on P0. Each bit begins high, shifts out the data bit and ends low, giving 12 or 25 high clocks out of 50. Loop tails pay for register loads across byte boundaries. There are at least 300 µs low between pixels. This is a fixed-color example with constants in program memory. Use level conversion for a 5 V device and check the exact [Worldsemi part timing](https://datasheet.lcsc.com/lcsc/2006151006_Worldsemi-WS2812B-B-W_C114586.pdf#page=3).

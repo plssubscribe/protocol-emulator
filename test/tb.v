@@ -1,4 +1,4 @@
-// Adapted for Loom from the Tiny Tapeout IHP template by Loom contributors.
+// Adapted for PinRelay from the Tiny Tapeout IHP template by PinRelay contributors.
 `default_nettype none
 `timescale 1ns / 1ps
 
@@ -24,7 +24,7 @@ module tb ();
   wire [7:0] uio_out;
   wire [7:0] uio_oe;
 
-  tt_um_loom user_project (
+  tt_um_plssubscribe_pinrelay user_project (
       .ui_in  (ui_in),    // Dedicated inputs
       .uo_out (uo_out),   // Dedicated outputs
       .uio_in (uio_in),   // IOs: Input path

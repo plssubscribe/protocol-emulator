@@ -8,5 +8,5 @@
 | M4 · Protocol composition | SPI, I2C, UART, LED and four-lane bridge tests | Characterize real board margins |
 | M5 · Competition | Public branch, source, toolchain and reproducible verification | Check final GDS, precheck, gate test and submission receipt |
 
-[ADR 0003](decisions/0003-loom.md) records the new timing and interface.
+[ADR 0003](decisions/0003-pinrelay.md) records the new timing and interface.
 The previous milestones remain runnable with `make baseline`.

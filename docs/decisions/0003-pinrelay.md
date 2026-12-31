@@ -13,7 +13,7 @@ stores avoid arbitration jitter and let the host reprogram a stopped lane
 while another keeps working. A blocked receiver can backpressure its sender.
 A cyclic wait is possible. Use the timeout register for bounded recovery.
 
-The new top is `tt_um_loom`. The control SPI return occupies output 0. All
+The new top is `tt_um_plssubscribe_pinrelay`. The control SPI return occupies output 0. All
 emulated wires use bidirectional pins. The remaining outputs expose queue
 and fault state. Retain the single digital clock, synchronous active-low
 reset, ignored ena, and 8×4 CMOS5L target. Use 40 MHz (25 ns) to obtain
