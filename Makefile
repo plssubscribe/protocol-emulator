@@ -18,8 +18,9 @@ clean:
 
 # Compare every observable bit, including while the SPI host loads programs.
 .PHONY: vectors gate-replay
+VECTORS ?= test/vectors.py
 vectors: build/libpinrelay.so
-	python3 test/vectors.py
+	python3 $(VECTORS)
 PDK ?= ihp-sg13cmos5l
 CELLS = $(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_stdcell/verilog
 NETLIST ?= test/gate_level_netlist.v

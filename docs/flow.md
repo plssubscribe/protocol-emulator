@@ -20,7 +20,7 @@ utilization. Multiplying the 1×1 area by 32 misses the space between tiles.
 ## Reproduce the build
 
 Push the project root, including `.github/workflows`, to an Actions-enabled GitHub
-repository. Every push, including one to `milestone/loom`, triggers three
+repository. Every push, including one to `explore/frontier`, triggers three
 workflows. They can also be started manually. The optional Pages viewer is omitted
 so that a development branch cannot replace a published page.
 
@@ -90,6 +90,30 @@ a source comment since the [initial build](https://github.com/plssubscribe/proto
 Check the [branch runs](https://github.com/plssubscribe/protocol-emulator/actions?query=branch%3Amilestone%2Floom)
 for the named top. Its RTL SHA-256 is
 `8f9e689cb4fa1e5efe65d79477f2c1245159a69b23e906aab312b46db18c66aa`.
+
+## Reference build and the new experiments
+
+[Run 52985993029](https://github.com/plssubscribe/protocol-emulator/actions/runs/52985993029)
+built [7cdff457](https://github.com/plssubscribe/protocol-emulator/tree/7cdff457a827954bed73656dcaa07eedda200891)
+with LibreLane 3.1.0 and IHP CMOS5L PDK
+`e73adb4045731ddec21634146d536380057f6a26`. GDS, Tiny Tapeout precheck
+and the gate-level package test passed. The routed netlist SHA-256 was
+`2d75eb3094bca127db897c72e812fb2b590f7ed0914deeef5cbfc8e0bd08a4aa`.
+Netgen matched the layout and netlist. Final routing, Magic DRC, antenna
+and power connectivity checks reported zero violations. Supply drop at
+the package remains unknown.
+
+Worst setup was +13.931 ns and worst hold +0.113 ns across the three
+reported corners. Three fanout warnings remained. The [timing study](timing-frontier.md)
+reproduces all six slacks from the archived files and probes the limit.
+The fixed I/O budget permits 80 MHz in the timing model. A zero minimum
+input delay exposes hold failures even at 40 MHz. Check synchronous
+reset and the external timing window at integration.
+
+The [new branch runs](https://github.com/plssubscribe/protocol-emulator/actions?query=branch%3Aexplore%2Ffrontier)
+use the same design sources, project configuration and clock.
+The gate job also compares a longer set of [recorded pin transactions](verification.md#replay-an-exchange-through-the-gates).
+The test workflow builds the offline simulator and runs its differential checks.
 
 ## Local development build on 2026-12-31
 

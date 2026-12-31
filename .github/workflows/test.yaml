@@ -57,3 +57,18 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install pyosys==0.72
       - run: python formal/prove.py --mutations
+      - name: Build and verify the offline wire lab
+        run: |
+          sudo apt-get update && sudo apt-get install -y verilator
+          make build/libpinrelay.so
+          python scripts/lab.py
+          node lab/check.js
+          make vectors
+          node test/browser_core.js
+          make vectors VECTORS=test/frontier_vectors.py
+          node test/browser_core.js
+          python test/browser_vectors.py --check
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wire-lab
+          path: build/PinRelay-lab.html

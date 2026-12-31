@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PinRelay · The wire lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152e32;--muted:#4e6264;--accent:#00756a;--line:#cbd5cf;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:#f6f7f1;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Arial,sans-serif}
+main{width:min(1110px,93%);margin:0 auto 2.3em}
+header,nav,.control,footer,.scopeHead,.org{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:74px;border-bottom:1px solid var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:790;letter-spacing:-.05em}
+.logo svg{width:50px;height:34px}
+.eyebrow,.tabs span,footer,.scopeHead,.metric small{font:600 12px/1.5 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+.eyebrow,footer{color:var(--muted)}
+.tabs{margin-top:22px;gap:0;justify-content:start;border-bottom:1px solid var(--line);overflow:auto}
+button,input,select{font:inherit;color:inherit;min-height:44px}
+button{cursor:pointer;background:transparent;border:0;border-radius:4px;padding:8px 14px;font-weight:600;white-space:nowrap;transition:background .1s}
+button:hover{background:#e2ebe4}
+:focus-visible{outline:3px solid #209e89;outline-offset:3px}
+.tabs button{font-size:15px;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);padding:9px 22px 13px 15px}
+.tabs span{font-weight:500;opacity:.8;margin-right:8px}
+.tabs button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.05em;line-height:1.12;margin:26px 0 11px;font-weight:710}
+#intro{max-width:880px;margin:0;font-size:17px;color:var(--muted)}
+.control{margin:20px 0 18px;gap:14px;flex-wrap:wrap}
+.params{display:flex;align-items:center;gap:18px;flex:1;flex-wrap:wrap}
+.params label{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:620}
+input:not([type=checkbox],[type=range]),select{background:white;border:1px solid #aebfb7;border-radius:5px;padding:8px 12px;font:16px var(--mono);width:min(320px,100%)}
+input[type=range]{width:175px}
+input[type=checkbox]{width:18px;min-height:0;margin:0}
+input{accent-color:var(--accent)}
+#bits{letter-spacing:.12em;width:180px}
+#device{width:auto;font-size:14px}#period{width:80px}
+#run{background:#006b5d;color:white;min-width:145px;font-size:15px}
+#run:disabled{opacity:.7}
+#run:hover{background:#03554b}
+.surface{background:#10292e;color:white;border-radius:9px;padding:16px 21px 10px}
+.scopeHead{color:#bbd1d1;flex-wrap:wrap;font-size:11.5px}
+#state{color:#77f1ca;letter-spacing:.04em}
+#state.warning{color:#ffb165}
+#plot{min-height:242px;overflow-x:auto}
+#plot svg{width:100%;display:block}
+#plot text{font-family:var(--mono)}
+#plot .trace{fill:none;stroke-width:2.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#plot .hair{stroke:#3d5558;stroke-width:1}
+#plot .tracebg{stroke:#2d494b;stroke-width:1}
+#caption{font-size:13px;color:#c5dcd9;border-top:1px solid #395457;margin:2px 0 0;padding:10px 0 3px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;gap:12px}
+.metric{padding:0 12px 0 21px;border-left:1px solid var(--line)}
+.metric:first-child{padding-left:0;border:0}
+.metric b{display:block;font:600 clamp(20px,2.4vw,29px)/1.4 var(--mono);letter-spacing:-.06em}
+.metric small{font-size:11px;color:var(--muted)}
+#detail{padding:13px 0;border-top:1px solid var(--line);font-size:15px;margin-top:18px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:620;cursor:pointer;font-size:15px;color:var(--accent)}
+pre{white-space:pre-wrap;background:#e8ede7;padding:15px;font:14px/1.5 var(--mono)}
+footer{border-top:1px solid var(--line);padding-top:14px;font-size:11px;flex-wrap:wrap}
+a{color:var(--accent)}
+#pcap{margin-left:10px;border:1px solid var(--line);padding:4px 10px;min-height:32px;font-size:13px}
+#etherWindow{font-size:14px;width:auto}
+[hidden]{display:none!important}
+@media(max-width:750px){
+  header{height:57px}.logo{font-size:19px}.logo svg{width:37px}.org .eyebrow{display:none}.eyebrow{font-size:10px}
+  .tabs{margin-top:12px;justify-content:space-between}.tabs button{padding:9px 5px;font-size:13px}.tabs span{display:none}
+  .params{gap:10px;min-width:100%}.params label{width:100%;justify-content:space-between;gap:6px}
+  .params label:has(input[type=checkbox]){justify-content:start}
+  input:not([type=checkbox],[type=range]){width:70%;font-size:14px}
+  .control{gap:10px}#run{width:100%}
+  h1{margin-top:20px}#intro{font-size:15px}.surface{padding:13px 12px 9px}
+  .scopeHead{font-size:10px;gap:4px}
+  #plot{min-height:195px;overflow:auto}#plot svg{min-width:720px}
+  #stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .metric:nth-child(odd){border:0;padding:0}.metric small{font-size:10px}
+  #caption{font-size:12px}#caption:after{content:" Swipe the plot to scroll."}
+}
+</style></head>
+<body>
+<main>
+<header>
+<div class="org"><div class="logo"><svg viewBox="0 0 50 34" fill="none" stroke="#00756a" stroke-width="3" aria-hidden="true"><path d="M0 13H9V3H20V13H30V3H41V13H50M0 31H6V21H16V31H26V21H37V31H50"/></svg>PinRelay</div><div class="eyebrow"> / &nbsp; Wire lab</div></div>
+<div class="eyebrow">CMOS5L &nbsp; / &nbsp; 40 MHz &nbsp; / &nbsp; RTL</div>
+</header>
+<nav class="tabs" aria-label="Experiments">
+<button aria-pressed="true"><span>01</span>Replacement</button>
+<button aria-pressed="false"><span>02</span>Sampling</button>
+<button aria-pressed="false"><span>03</span>Ethernet</button>
+</nav>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<form class="control">
+<div class="params" id="mode0">
+<label>Device <select id="device"><option value="0">Five states</option><option value="1">Long counter</option></select></label>
+<label id="limit" hidden>Period <input id="period" type="number" min="2" max="256" value="256"></label>
+<label>Commands <input id="bits" type="text" required spellcheck="false" maxlength="48" autocomplete="off" value="1011111011"></label>
+<label><input id="mutate" type="checkbox">Inject a one-clock error</label>
+</div>
+<div class="params" id="mode1" hidden>
+<label>Source phase <input type="range" min="0" max="1015" value="19" id="phase"><output id="angle"></output></label>
+<label><input type="checkbox" id="alias">Lock period to 8 clocks</label>
+</div>
+<div class="params" id="mode2" hidden>
+<label>Payload <input id="payload" value="A message from PinRelay" maxlength="46"></label>
+<label>View <select id="etherWindow"><option value="22">Payload</option><option value="0">Preamble</option><option value="8">Destination</option><option value="68">Checksum</option></select></label>
+</div>
+<button id="run" type="submit">Run simulation →</button>
+</form>
+<section class="surface" aria-label="Waveform viewer">
+<div class="scopeHead"><span id="traceName">Clock by clock</span><span id="state" role="status">Starting simulation</span></div>
+<div id="plot"></div>
+<p id="caption"></p>
+</section>
+<div id="stats"></div>
+<div id="detail"></div>
+<details><summary id="inside"></summary><div id="method"></div><pre id="program"></pre></details>
+<footer><span id="digest">Generated from src/project.v</span><a href="https://github.com/plssubscribe/protocol-emulator/tree/explore/frontier" target="_blank" rel="noopener">Source &amp; tests ↗</a></footer>
+</main>
+<script type="text/plain" id="worker">
+/*__BENCH__*/
+</script>
+<script>
+/*__UI__*/
+</script>
+</body></html>

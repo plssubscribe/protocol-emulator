@@ -37,3 +37,7 @@ jobs:
 
       - name: GL test
         uses: TinyTapeout/tt-gds-action/gl_test@ttihp27a
+      - name: Compare SPI, probe, replacement, Ethernet and sampling at every rising edge
+        run: |
+          sudo apt-get install -y verilator
+          make gate-replay VECTORS=test/frontier_vectors.py

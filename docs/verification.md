@@ -12,11 +12,33 @@ entry. Removing the guard gives a concrete counterexample. That combination
 of example, invariant and deliberate breakage is the pattern behind this
 verification strategy.
 
+## Can the verification find a fault that matters?
+
+[The learner](identify.md) only receives pulse measurements. It correctly
+predicted the reply to every command in a fresh 4,096-command run. A
+[second implementation](certify.md) decoded the original and replacement
+instructions. It found a difference in pin drive **before the first
+request**. We preserved that test and also check the corrected program.
+A separate one-clock fault in the long pulse is invisible to every
+four-command experiment. The checker returns `11111` and the RTL
+reproduces the failure.
+
+The 256-state example checks 512 reachable transitions. Comparing
+periods 255 and 256 instead gives a shortest distinguishing sequence of
+255 commands. The binary check assumes the documented instruction subset
+and handshake. It does not depend on guessing the number of hidden states.
+
+The [sampling experiment](scope.md) has a second control. With an exact
+eight-clock period it sees only eight phases, so reconstruction fails
+explicitly. The [Ethernet decoder](ethernet.md) verifies polarity, bit
+timing, Manchester transitions, byte order and CRC residue from the actual
+digital outputs.
+
 ## What runs
 
 | Task | Tool and workload | Evidence |
 | --- | --- | --- |
-| `make fast` | Python unittest on Verilated RTL | 34 tests across assembler, instruction model, protocols, timing replay and USB |
+| `make fast` | Python unittest on Verilated RTL | 76 tests across assembler, instruction model, protocols, learning, binary checking, replay and sampling |
 | `make integration` | Icarus and cocotb | 269.325 µs of black-box host, pin, mailbox and reset checks |
 | `make baseline` | Original fixed UART | All 256 bytes at four divisors and the pin-level 0x55 cadence |
 | `python3 formal/prove.py --mutations` | Yosys SAT | Seven proof queries and two required counterexamples |
@@ -79,6 +101,12 @@ integration. These agents shared specifications and are not independent
 third-party auditors. Executable checks, documented assumptions and actual
 physical reports are the evidence for the design.
 
+Codex and parallel agents also wrote the post-layout probes, compilers,
+binary checker, timing analysis, Yosys-to-WebAssembly tool, offline lab,
+tests and documentation. The learner, decoder and simulator use different
+representations but share the same design intent. The checks include
+deliberate faults and explicit assumptions to expose common mistakes.
+
 ## Replay an exchange through the gates
 
 [The vector recorder](../test/vectors.py) runs two black-box tests with
@@ -99,6 +127,22 @@ run the following from the repository root.
 make gate-replay NETLIST=tt_submission/tt_um_plssubscribe_pinrelay.v
 ```
 
-This optional test requires the same Verilator, Icarus and C++ toolchain
-as the regular suite. The standard shuttle gate job uses cocotb and
-does not depend on these extra vectors.
+The branch adds the following replay after the official cocotb gate test.
+
+```sh
+make gate-replay VECTORS=test/frontier_vectors.py NETLIST=tt_submission/tt_um_plssubscribe_pinrelay.v
+```
+
+| [Recorded workload](../test/frontier_vectors.py) | Clocks including reset and loading |
+| --- | ---: |
+| Five requests through three jumper wires and SPI readback | 21,192 |
+| Aligned replacement, 4,096 commands | 103,346 |
+| Period 256, cancellation and repeated boundaries | 26,493 |
+| 1,518-byte Ethernet frame | 85,316 |
+| Two scope captures, including alias control | 38,692 |
+| **Total** | **275,039** |
+
+Training uses Verilator. The gate replay includes the five-request probe
+and both complete side-by-side runs. It omits the rest of the training
+traffic. This is a functional comparison with no annotated delays.
+[The lab cross-check](browser-core.md) also uses these same vectors.
