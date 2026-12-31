@@ -22,3 +22,8 @@ pulse unless the compiler compensates. Decode the generated words again
 and check their timing against the original when both images exist.
 Include a deliberately broken image. A user should be able to see the
 first bad clock on the same simulated pins as the successful run.
+
+For the routed comparison we pin the RTL, gate netlist and Liberty hashes.
+A rebuilt route may need a new register map. CI keeps the standard GDS
+and gate checks for every build. It runs the additional formal comparison
+on a matching netlist and reports a warning if the map needs review.

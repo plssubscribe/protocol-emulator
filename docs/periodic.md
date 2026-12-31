@@ -44,3 +44,27 @@ The compiler supports regular latency 6–261 clocks, an additional 0–4,096 cl
 3. **RTL replay.** A fresh 771-command input places exceptional replies at commands 257 and 771. The two lanes agree at every edge across 16,224 clocks with no SPI traffic during the race. A deliberately different period of 255 gives a shortest counterexample of 255 ones. The pin test agrees for the first 254 and observes the mismatch on the next one.
 
 The tested fixture and its replacement run in simulation. No external-device timing, analog behavior or equivalence outside the stated handshake is inferred.
+
+## Try every period
+
+Run these commands from the root after the usual build. The first uses
+the actual WebAssembly worker from the distributed lab. The second runs
+a separate compiler and decoder. They leave the complete word images,
+observations per case and first wrong tick in `build/counters.csv`.
+
+```sh
+make build/libpinrelay.so
+node lab/periods.js
+python3 test/counters.py
+```
+
+The [worker test](../lab/periods.js) learns periods 2 to 256 inclusive.
+It observes output pulses directly on the simulated pins and injects a
+one-clock delay in a second run for each period. To keep the graph legible
+the viewer applies up to 251 leading ones, then starts the displayed
+timeline at tick zero. For period 256 the fifth visible command is the
+256th request. The [cross-check](../test/counters.py) compares all 255
+images against Python. Two edges per state give
+2 × (2 + 3 + … + 256) = **65,790 transitions**. Startup matches on all
+images. The shortest witness for each delayed program consists of exactly
+as many ones as its period.

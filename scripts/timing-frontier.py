@@ -64,12 +64,12 @@ def scenario(base, model, mhz):
     return sdc
 
 
-def analyze(out, lib, sdc, corner):
+def analyze(out, lib, sdc, corner, tcl=TCL):
     report = out / f"{sdc.stem}-{corner}.rpt"
     env = dict(os.environ, PINRELAY_SDC=sdc.name,
                PINRELAY_STD=str(lib / "sg13cmos5l_stdcell/lib" / f"sg13cmos5l_stdcell_{corner}.lib"),
                PINRELAY_IO=str(lib / "sg13cmos5l_io/lib" / f"sg13cmos5l_io_{CORNER_LIBS[corner]}.lib"))
-    cmd = ["sta", "-threads", "2", "-no_init", "-no_splash", "-exit", str(TCL)]
+    cmd = ["sta", "-threads", "2", "-no_init", "-no_splash", "-exit", str(tcl)]
     with report.open("w") as log:
         subprocess.run(cmd, cwd=out, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
     text = report.read_text()

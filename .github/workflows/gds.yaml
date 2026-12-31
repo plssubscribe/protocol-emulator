@@ -41,3 +41,18 @@ jobs:
         run: |
           sudo apt-get install -y verilator
           make gate-replay VECTORS=test/frontier_vectors.py
+      - name: Choose Python for the routed proof
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check the routed design against the reference mapping
+        shell: bash
+        run: |
+          route=tt_submission/tt_um_plssubscribe_pinrelay.v
+          digest=$(sha256sum "$route" | cut -d' ' -f1)
+          if [[ "$digest" == "2d75eb3094bca127db897c72e812fb2b590f7ed0914deeef5cbfc8e0bd08a4aa" ]]; then
+            python -m pip install pyosys==0.72
+            python formal/route/prove.py tt_submission --map build/state-map.csv.gz
+          else
+            echo "::warning::Routed netlist changed. The prior formal mapping needs review. No equivalence result for this build."
+          fi

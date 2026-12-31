@@ -55,6 +55,21 @@ drove its output low a clock early at startup. One extra word fixed it.
 An unknown physical device gives us no binary to check. We show exactly
 how a [wrong state bound can fool the learner](docs/identify.md#how-it-can-fail).
 
+## Did the layout preserve the design?
+
+We let the RTL and the routed gates power up with **different memory
+contents**. After one synchronous reset edge, can a command expose any
+of those differences? [Our equivalence proof](formal/route/README.md)
+checks every routed flip-flop and all 24 output bits. The key is to
+track which storage is live as instructions and FIFO entries arrive.
+The two-state proof covers arbitrary input histories. Timing requires
+a [separate check at each port](docs/pin-budgets.md).
+
+We also ran the browser learner at [all 255 supported counter periods](docs/periodic.md#try-every-period).
+The Python compiler produced identical words for every case. The decoder
+checked 65,790 transitions and found a shortest failing input for each
+deliberately delayed reply.
+
 ## What if the host stops reading?
 
 In this example

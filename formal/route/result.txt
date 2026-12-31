@@ -1,0 +1,14 @@
+PinRelay single-edge equivalence  7cdff457a827954bed73656dcaa07eedda200891
+pyosys 0.72, IHP sg13cmos5l typical Liberty
+RTL SHA-256 8f9e689cb4fa1e5efe65d79477f2c1245159a69b23e906aab312b46db18c66aa
+Routed SHA-256 2d75eb3094bca127db897c72e812fb2b590f7ed0914deeef5cbfc8e0bd08a4aa
+Liberty SHA-256 34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad
+Register map SHA-256 (CSV) 18e6863bca6d967458eeff6462bf40917a8aa7b6623995d40d23899612a77c9a
+MATCH 3139 RTL state bits, 3175 routed DFFs, 36 read-address replicas
+CHECK 3175 rising-edge clock connections to clk, 3175 asynchronous clears tied inactive
+PASS transition  3198 direct SAT checks, 1 structurally identical, 3199 proven, 0 unproven
+PASS reset base  UNSAT, 46244 variables, 106529 clauses, rst_n=0 and independent initial bits
+PASS independent  3164 direct SAT checks, 0 structurally identical, 3164 proven, 0 unproven
+DETECTED mutated transition slot 22 with equiv_simple
+DETECTED _23976_.D (meta[3]) tied to 0  rst_n=1, ui_in[3]=1, RTL next=1, mutated next=0
+PASS all requested checks including negative control

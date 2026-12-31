@@ -63,6 +63,8 @@ jobs:
           make build/libpinrelay.so
           python scripts/lab.py
           node lab/check.js
+          node lab/periods.js build/PinRelay-lab.html
+          python test/counters.py
           make vectors
           node test/browser_core.js
           make vectors VECTORS=test/frontier_vectors.py
@@ -72,3 +74,7 @@ jobs:
         with:
           name: wire-lab
           path: build/PinRelay-lab.html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: counter-periods
+          path: build/counters.csv

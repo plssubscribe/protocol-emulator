@@ -75,6 +75,10 @@ metastability failure rate. For integration, check earliest data and
 reset arrival against actual clock insertion delay. Lengthening the
 period alone does not repair a same-edge hold failure.
 
+The [per-port analysis](pin-budgets.md) separates reset from the other
+inputs. It checks all 41 active data, enable and reset signals by moving
+both sides of the calculated window by 100 ps in either direction.
+
 ## Reproduce the measurement
 
 Use the original `tt_submission.zip` and `GDS_logs.zip` from the linked

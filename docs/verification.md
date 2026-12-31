@@ -34,6 +34,17 @@ explicitly. The [Ethernet decoder](ethernet.md) verifies polarity, bit
 timing, Manchester transitions, byte order and CRC residue from the actual
 digital outputs.
 
+## Can arbitrary power-up data escape?
+
+The memory arrays have no per-bit reset. Starting both simulators with
+zeros could hide a fault. We used the routed functional Verilog and
+standard-cell Liberty functions to [check all 3,175 D inputs and 24
+output bits](../formal/route/README.md). A reset proof and an inductive
+check allow the two copies to start with unrelated stored data. Between
+them these checks compare every post-reset history in the two-state,
+zero-delay model. A separate run ties one D input low. The corresponding
+comparison must fail and produce a concrete counterexample.
+
 ## What runs
 
 | Task | Tool and workload | Evidence |
