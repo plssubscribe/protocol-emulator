@@ -1,0 +1,10 @@
+# Receiver in the previous lane sends each matching byte.
+# Delay from mailbox consumption to rising edge is 16 clocks.
+        drive 1 0
+arm:    recv
+        delay 15
+        drive 1 1 7
+        drive 1 0
+        tx2rx
+        push
+        jmp arm

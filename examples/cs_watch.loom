@@ -1,0 +1,8 @@
+# Lane 1 sees lane 0's P3 (CSn) on its own P1.
+# Both PUSH instructions use exactly one tick past the sampled edge.
+        wait p1 1
+        wait p1 0
+        push 0xa0
+        wait p1 1
+        push 0xa1
+        halt

@@ -1,3 +1,4 @@
+# Extended Tiny Tapeout template for Loom development
 .DS_Store
 .idea
 *.vcd
@@ -11,6 +12,13 @@ test/sim_build
 test/__pycache__/
 test/results.xml
 test/gate_level_netlist.v
-
+__pycache__/
+*.py[cod]
 .venv/
+.pytest_cache/
+*.vvp
+build/
+test/output/
 work/
+sim_build/
+results.xml

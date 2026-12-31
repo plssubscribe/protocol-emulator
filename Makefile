@@ -1,14 +1,17 @@
-.PHONY: test unit integration
-
-test: unit integration
-
-unit:
-	@mkdir -p work
-	@set -e; for divisor in 1 2 3 434; do \
-	  iverilog -g2012 -Wall -s uart_tx_tb -Puart_tx_tb.DIV=$$divisor -o work/uart_tx_tb src/uart_tx.v test/uart_tx_tb.v; \
-	  vvp work/uart_tx_tb; \
-	done
-
+.PHONY: test integration baseline fast lint clean
+test: lint fast integration
+lint:
+	verilator --lint-only --top-module tt_um_loom src/project.v
+fast: build/libloom.so
+	python3 -m unittest discover -s test -p 'test_*.py' -v
+build/libloom.so: src/project.v test/rig.cpp
+	mkdir -p build
+	verilator --cc --build -j 4 --Mdir build --top-module tt_um_loom -CFLAGS '-fPIC -std=c++20' -LDFLAGS '-shared' --exe $(CURDIR)/test/rig.cpp -o libloom.so src/project.v
 integration:
 	$(MAKE) -C test
-	python -c 'import xml.etree.ElementTree as E; r=E.parse("test/results.xml"); assert not r.findall(".//failure") and not r.findall(".//error"), "simulation failed"'
+	python3 -m cocotb_tools.check_results test/results.xml
+baseline:
+	$(MAKE) -C baseline test
+clean:
+	$(MAKE) -C test clean
+	rm -rf build

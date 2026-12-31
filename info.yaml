@@ -1,57 +1,57 @@
+# Adapted from Tiny Tapeout IHP by Loom contributors. Project and pin assignments updated.
 # Tiny Tapeout project information
 project:
-  title:        "Programmable protocol emulator — UART bring-up"      # Project title
-  author:       "Erik Newsham"      # Your name
+  title:        "Loom"
+  author:       "Erik Newsham"
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "Milestone 1: UART TX bring-up for a programmable protocol engine"      # One line description of what your project does
+  description:  "Four programmable engines for concurrent, cycle-timed digital protocols"
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     50000000       # Clock frequency in Hz (or 0 if not applicable)
+  clock_hz:     40000000
 
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "8x4"          # Competition allocation: 8x4
+  # How many tiles your design occupies? A single tile is about 202x155 uM.
+  tiles:        "8x4"
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_protocol_emulator"
+  top_module:  "tt_um_loom"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
-    - "uart_tx.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "CSn"
+  ui[1]: "Host SCLK"
+  ui[2]: "Host MOSI"
+  ui[3]: "Trigger 0"
+  ui[4]: "Trigger 1"
+  ui[5]: "Trigger 2"
+  ui[6]: "Trigger 3"
+  ui[7]: "Abort"
 
   # Outputs
-  uo[0]: "UART_TX"
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "Host MISO"
+  uo[1]: "RX pending 0"
+  uo[2]: "RX pending 1"
+  uo[3]: "RX pending 2"
+  uo[4]: "RX pending 3"
+  uo[5]: "Conflict"
+  uo[6]: "Fault"
+  uo[7]: "Running"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  uio[0]: "Pin 0"
+  uio[1]: "Pin 1"
+  uio[2]: "Pin 2"
+  uio[3]: "Pin 3"
+  uio[4]: "Pin 4"
+  uio[5]: "Pin 5"
+  uio[6]: "Pin 6"
+  uio[7]: "Pin 7"
 
 # Do not change!
 yaml_version: 6

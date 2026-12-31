@@ -1,0 +1,12 @@
+# 40 MHz, 347 ticks/bit. Recheck the budgets if you add an instruction.
+        drive 1 1        # P0 idle high
+next:   pull
+        setx 7
+        drive 1 0        # start
+        delay 346
+data:   out 0 lsb pp     # one data bit
+        delay 345
+        loop data
+        drive 1 1        # stop, includes the next JMP, PULL and SETX
+        delay 343
+        jmp next
